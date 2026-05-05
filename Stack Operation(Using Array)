@@ -1,0 +1,56 @@
+#define MAX_SIZE 10
+int a[MAX_SIZE];
+int top=-1;
+//define the top to -1
+
+
+void push(int element) {
+	
+	if(top==MAX_SIZE-1){
+		printf("Stack is overflow.\n");
+	}else{
+		top=top+1;
+		a[top]=element;
+		printf("Successfully pushed.\n");
+	}
+}
+
+void display() {
+	if(top<0){
+		printf("Stack is empty.\n");
+	}else{
+		printf("Elements of the stack are : ");
+		for(int i=top;i>=0;i--){
+			printf("%d ",a[i]);
+		}
+		printf("\n");
+	}
+}
+
+void pop() {
+	if(top<0){
+		printf("Stack is underflow.\n");
+	}else{
+		int x=a[top];
+		top=top-1;
+		printf("Popped value = %d\n",x);
+	}
+}
+
+void peek(){
+	if(top<0){
+		printf("Stack is underflow.\n");
+	}else{
+		int x=a[top];
+		printf("Peek value = %d\n",x);
+	}
+}
+
+void isEmpty() {
+	
+	if(top<0){
+		printf("Stack is empty.\n");
+	}else{
+		printf("Stack is not empty.\n");
+	}
+}
